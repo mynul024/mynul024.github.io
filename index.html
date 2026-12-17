@@ -56,6 +56,18 @@
     margin-bottom: 16px;
   }
 
+  .site-logo {
+    display: block;
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    margin: 0 auto 14px;
+    border-radius: 22px;
+    /* Turns black strokes bright and blends the white background into dark mode */
+    filter: invert(1) contrast(1.15);
+    mix-blend-mode: screen;
+  }
+
   header h1 {
     font-size: clamp(2rem, 4vw, 2.8rem);
     font-weight: 800;
@@ -304,6 +316,7 @@
 <div class="wrap">
 
   <header>
+    <img class="site-logo" src="eveningtech-logo.jpg" alt="eveningtech horizon sun logo">
     <div class="brand-pill">EveningTech Studio</div>
     <h1>Md. Mynul Islam</h1>
     <p>Independent casual &amp; puzzle games built for Android. Simple to pick up, fun to master.</p>
