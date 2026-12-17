@@ -3,74 +3,393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Md. Mynul Islam – Mobile Games</title>
-<meta name="description" content="Casual and puzzle games for Android by Md. Mynul Islam.">
+<title>EveningTech – Mobile Games &amp; Apps</title>
+<meta name="description" content="Casual and puzzle games for Android by EveningTech (Md. Mynul Islam).">
 <style>
-  :root { --bg:#0f1220; --card:#181c2f; --text:#eef0f7; --muted:#9aa1b9; --accent:#4f8cff; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-         background: var(--bg); color: var(--text); line-height: 1.55; }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 32px; }
-  header { text-align: center; margin-bottom: 40px; }
-  header h1 { margin: 0 0 6px; font-size: 2.1rem; }
-  header p { margin: 0; color: var(--muted); }
-  .btn { display:inline-block; margin-top:18px; padding:10px 20px; border-radius:999px;
-         background: var(--accent); color:#fff; text-decoration:none; font-weight:600; }
-  h2 { font-size: 1.25rem; margin: 0 0 16px; }
-  .games { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap:16px; }
-  .game { background: var(--card); border-radius: 16px; padding: 20px; }
-  .game h3 { margin: 0 0 6px; font-size: 1.1rem; }
-  .game p { margin: 0 0 14px; color: var(--muted); font-size: .95rem; }
-  .game a { color: var(--accent); text-decoration: none; font-weight: 600; margin-right: 14px; font-size: .92rem; }
-  .game a:hover, footer a:hover { text-decoration: underline; }
-  section { margin-bottom: 40px; }
-  .contact { background: var(--card); border-radius: 16px; padding: 20px; }
-  .contact a { color: var(--accent); }
-  footer { text-align:center; color: var(--muted); font-size: .85rem; border-top: 1px solid #262b45; padding-top: 20px; }
-  footer a { color: var(--muted); }
+  :root {
+    --bg: #0b0f19;
+    --bg-accent: #111827;
+    --card: #151c2c;
+    --card-border: #243047;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --play-green: #01875f;
+    --play-green-hover: #016e4d;
+    --badge-bg: #1e293b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #172036 0%, var(--bg) 55%);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 20px 36px;
+  }
+
+  /* Header / Hero */
+  header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .brand-pill {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  header p {
+    color: var(--muted);
+    font-size: 1.08rem;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: var(--play-green);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .hero-btn:hover {
+    background: var(--play-green-hover);
+    transform: translateY(-1px);
+  }
+
+  /* Section headings */
+  section { margin-bottom: 48px; }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--card-border);
+  }
+
+  /* Game Cards Grid */
+  .games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .game {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .game:hover {
+    transform: translateY(-3px);
+    border-color: #3b5075;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .game-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .game-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 18px;
+    object-fit: cover;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  }
+
+  .game-meta h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .dev-name {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    background: var(--badge-bg);
+    border: 1px solid #334155;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+
+  .game-desc {
+    color: #cbd5e1;
+    font-size: 0.94rem;
+    margin-bottom: 14px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .tag {
+    font-size: 0.76rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .game-actions {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-play {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--play-green);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 9px 16px;
+    border-radius: 10px;
+    transition: background 0.2s;
+  }
+
+  .btn-play:hover { background: var(--play-green-hover); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: 1px solid #2b3c5a;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(59, 130, 246, 0.12);
+    color: #fff;
+  }
+
+  /* Contact Card */
+  .contact {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .contact-copy h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .contact-copy p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    max-width: 520px;
+  }
+
+  .contact-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: rgba(59, 130, 246, 0.14);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .contact-cta:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--card-border);
+    padding-top: 24px;
+  }
+
+  footer p { margin-bottom: 6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
+    <div class="brand-pill">EveningTech Studio</div>
     <h1>Md. Mynul Islam</h1>
-    <p>Casual &amp; puzzle games for Android</p>
-    <a class="btn" href="https://play.google.com/store/apps/developer?id=Md.+Mynul+Islam">See all my games on Google Play</a>
+    <p>Independent casual &amp; puzzle games built for Android. Simple to pick up, fun to master.</p>
+    <a class="hero-btn" href="https://play.google.com/store/apps/developer?id=Md.+Mynul+Islam" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M3 2.5v19c0 .7.8 1.1 1.4.7l15.4-9.5c.5-.3.5-1.1 0-1.4L4.4 1.8C3.8 1.4 3 1.8 3 2.5z"/>
+      </svg>
+      View All Games on Google Play
+    </a>
   </header>
 
   <section>
-    <h2>Games</h2>
+    <h2 class="section-title">Published Games</h2>
     <div class="games">
 
-      <!-- Copy one <div class="game"> block per game. Replace the name, text and links. -->
-      <div class="game">
-        <h3>Park &amp; Board: Color Jam</h3>
-        <p>Clear the parking lot and drive every passenger home in a car of the same colour.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.mynulislam.parkandboard">Google Play</a>
-        <a href="https://docs.google.com/document/d/e/2PACX-1vTdfMJioX008HsiKKirka60cNVaSPEOXdalcrV2I64oTdhJoPbmdsIQ9-tG97INfp2zMHshFenJMU_0/pub">Privacy Policy</a>
-      </div>
+      <!-- Park & Board: Color Jam -->
+      <article class="game">
+        <div class="game-head">
+          <img class="game-icon" src="park-and-board.png" alt="Park & Board: Color Jam logo">
+          <div class="game-meta">
+            <h3>Park &amp; Board: Color Jam</h3>
+            <div class="dev-name">Md. Mynul Islam · Contains ads</div>
+            <div class="badges">
+              <span class="badge">Rated for 3+</span>
+              <span class="badge">10+ Downloads</span>
+            </div>
+          </div>
+        </div>
+        <p class="game-desc">
+          Clear the parking lot and drive every passenger home in a car of the same colour. Beat gates, barriers, big buses, and tough boss levels.
+        </p>
+        <div class="tags">
+          <span class="tag">Puzzle</span>
+          <span class="tag">Color Match</span>
+          <span class="tag">Offline Friendly</span>
+        </div>
+        <div class="game-actions">
+          <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.mynulislam.parkandboard" target="_blank" rel="noopener">Get it on Google Play</a>
+          <a class="btn-secondary" href="https://docs.google.com/document/d/e/2PACX-1vTdfMJioX008HsiKKirka60cNVaSPEOXdalcrV2I64oTdhJoPbmdsIQ9-tG97INfp2zMHshFenJMU_0/pub" target="_blank" rel="noopener">Privacy Policy</a>
+        </div>
+      </article>
 
-      <div class="game">
-        <h3>Arrow Pals: Tap Away</h3>
-        <p>A relaxing tap puzzle: clear the board by sending every arrow on its way.</p>
-        <a href="https://play.google.com/store/apps/details?id=com.arrowpals.puzzle">Google Play</a>
-        <a href="https://docs.google.com/document/d/e/2PACX-1vRkTENVXMONXIdI3b9dKv8or-v_EnRVfZw6IyNhTlmBVWO5KuNJaBg0GjuMP93P4jQitoYESPYH_byz/pub">Privacy Policy</a>
-      </div>
+      <!-- Arrow Pals: Tap Away Puzzle -->
+      <article class="game">
+        <div class="game-head">
+          <img class="game-icon" src="arrow-pals.png" alt="Arrow Pals: Tap Away Puzzle logo">
+          <div class="game-meta">
+            <h3>Arrow Pals: Tap Away Puzzle</h3>
+            <div class="dev-name">Md. Mynul Islam · Contains ads</div>
+            <div class="badges">
+              <span class="badge">Rated for 3+</span>
+              <span class="badge">10+ Downloads</span>
+            </div>
+          </div>
+        </div>
+        <p class="game-desc">
+          A relaxing tap puzzle: clear the board by sending every arrow on its way. Meet 10 adorable pals, open treasure chests, and travel through 10 magical worlds.
+        </p>
+        <div class="tags">
+          <span class="tag">Tap Away</span>
+          <span class="tag">Casual</span>
+          <span class="tag">Daily Rewards</span>
+        </div>
+        <div class="game-actions">
+          <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.arrowpals.puzzle" target="_blank" rel="noopener">Get it on Google Play</a>
+          <a class="btn-secondary" href="https://docs.google.com/document/d/e/2PACX-1vRkTENVXMONXIdI3b9dKv8or-v_EnRVfZw6IyNhTlmBVWO5KuNJaBg0GjuMP93P4jQitoYESPYH_byz/pub" target="_blank" rel="noopener">Privacy Policy</a>
+        </div>
+      </article>
 
     </div>
   </section>
 
   <section>
-    <h2>Contact &amp; Support</h2>
+    <h2 class="section-title">Contact &amp; Support</h2>
     <div class="contact">
-      <p style="margin:0">Questions, feedback or a problem with one of my games? Email me at
-        <a href="mailto:mynul024@gmail.com">mynul024@gmail.com</a>. I usually reply within a few days.</p>
+      <div class="contact-copy">
+        <h3>Need help with a game or have feedback?</h3>
+        <p>Reach out by email and we typically reply within a few business days.</p>
+      </div>
+      <a class="contact-cta" href="mailto:support@eveningtech.com">support@eveningtech.com</a>
     </div>
   </section>
 
   <footer>
-    © <span id="y">2026</span> Md. Mynul Islam · Each game has its own privacy policy, linked above and on its Google Play page.
+    <p>&copy; <span id="y">2026</span> EveningTech. All rights reserved.</p>
+    <p>Each game has its own privacy policy, linked above and on its Google Play store listing.</p>
   </footer>
 
 </div>
